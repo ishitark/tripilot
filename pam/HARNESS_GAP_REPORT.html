@@ -1,0 +1,404 @@
+<title>TripPilot Harness Gaps</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column; summary meter, then the catalog as filterable rows with a status chip per row (same family as the harness spec) */
+:root {
+  --bg: #f3f6fa; --surface: #ffffff; --sunk: #e9eef5; --fg: #101a2c; --muted: #566279; --line: #d8e0ea;
+  --accent: #1f45d6; --accent-ink: #ffffff; --accent-soft: #e5ebfd;
+  --done: #0f7a4a; --done-soft: #ddf4e8; --part: #9a4b05; --part-soft: #fdf1dc; --miss: #b4232f; --miss-soft: #fbe3e5; --na: #6b7489; --na-soft: #eceff4;
+  --font-display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --radius: 10px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0b111d; --surface: #121a2a; --sunk: #0f1624; --fg: #e5ebf5; --muted: #95a2b8; --line: #233049;
+  --accent: #7d98ff; --accent-ink: #0b111d; --accent-soft: #1a2750;
+  --done: #5fd39c; --done-soft: #12301f; --part: #f3b46b; --part-soft: #2e2212; --miss: #ff8a92; --miss-soft: #3a1418; --na: #95a2b8; --na-soft: #1b2333; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0b111d; --surface: #121a2a; --sunk: #0f1624; --fg: #e5ebf5; --muted: #95a2b8; --line: #233049;
+  --accent: #7d98ff; --accent-ink: #0b111d; --accent-soft: #1a2750;
+  --done: #5fd39c; --done-soft: #12301f; --part: #f3b46b; --part-soft: #2e2212; --miss: #ff8a92; --miss-soft: #3a1418; --na: #95a2b8; --na-soft: #1b2333; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font: 15px/1.6 var(--font-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+code { font-family: var(--font-mono); font-size: .84em; background: var(--sunk); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; word-break: break-word; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+.wrap { max-width: 1060px; margin: 0 auto; padding-block: 40px 80px; display: grid; gap: 48px; }
+.eyebrow { font: 500 .72rem/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+header { display: grid; gap: 14px; }
+header h1 { font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -.02em; }
+header h1 span { color: var(--accent); }
+.lede { max-width: 68ch; font-size: 1.05rem; }
+.meta { font-size: .82rem; color: var(--muted); }
+
+.summary { display: grid; gap: 14px; }
+.meter { display: flex; height: 14px; border-radius: 999px; overflow: hidden; border: 1px solid var(--line); background: var(--sunk); }
+.meter i { display: block; height: 100%; }
+.counts { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: .9rem; }
+.counts span { display: inline-flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; }
+.dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+.tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.tier { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; display: grid; gap: 8px; }
+.tier b { font: 600 .8rem/1 var(--font-mono); }
+.tier .meter { height: 8px; }
+.tier small { color: var(--muted); font-size: .82rem; font-variant-numeric: tabular-nums; }
+
+section { display: grid; gap: 18px; }
+.head { display: grid; gap: 6px; max-width: 72ch; }
+.head h2 { font-size: 1.6rem; }
+.head p { color: var(--muted); }
+
+.toolbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; display: flex; flex-wrap: wrap; gap: 10px; padding: 12px 0; background: var(--bg); border-bottom: 1px solid var(--line); }
+.seg { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+.seg button { font: 500 .82rem/1 var(--font-body); color: var(--muted); background: none; border: 0; padding: 8px 11px; border-radius: 6px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
+.seg button:hover { color: var(--fg); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.seg .n { font: 500 .7rem/1 var(--font-mono); opacity: .8; }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#q { flex: 1 1 200px; min-width: 0; font: .9rem var(--font-body); color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; }
+
+#groups { display: grid; gap: 30px; }
+.group { display: grid; gap: 10px; }
+.group-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; }
+.group-head h3 { font-size: 1.1rem; }
+.group-head .mini { font: .76rem var(--font-mono); color: var(--muted); }
+.rows { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.row { display: grid; grid-template-columns: 170px minmax(0, 1fr) 54px 92px; gap: 14px; padding: 11px 16px; border-top: 1px solid var(--line); align-items: start; }
+.row.first { border-top: 0; }
+.cap { font-weight: 600; font-size: .9rem; }
+.ev { font-size: .88rem; min-width: 0; }
+.ev .gap { display: block; margin-top: 3px; color: var(--muted); font-size: .82rem; }
+.ev .gap b { font-weight: 600; color: var(--fg); }
+.p { font: 600 .7rem/1 var(--font-mono); padding: 5px 6px; border-radius: 5px; background: var(--sunk); color: var(--muted); border: 1px solid var(--line); text-align: center; white-space: nowrap; }
+.p.P0 { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.p.P1 { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+.st { font: 600 .7rem/1 var(--font-mono); padding: 5px 7px; border-radius: 5px; text-align: center; white-space: nowrap; text-transform: uppercase; letter-spacing: .04em; }
+.st.done { background: var(--done-soft); color: var(--done); }
+.st.part { background: var(--part-soft); color: var(--part); }
+.st.miss { background: var(--miss-soft); color: var(--miss); }
+.st.na { background: var(--na-soft); color: var(--na); }
+@media (max-width: 680px) {
+  .row { grid-template-columns: minmax(0, 1fr) auto auto; gap: 6px 10px; }
+  .ev { grid-column: 1 / -1; grid-row: 2; }
+}
+.empty { padding: 24px; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: var(--radius); background: var(--surface); }
+
+.plan { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; display: grid; gap: 10px; align-content: start; }
+.card.lead { border-color: var(--accent); }
+.card h3 { font-size: 1rem; }
+.card .tag { font: 500 .72rem/1 var(--font-mono); color: var(--muted); }
+.card ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: .88rem; }
+.note { font-size: .86rem; color: var(--muted); max-width: 80ch; }
+footer { color: var(--muted); font-size: .82rem; border-top: 1px solid var(--line); padding-top: 18px; }
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Gap report · updated 28 Oct 2026 after Batch 4 · branch feat/harness-batch4</span>
+    <h1>TripPilot vs the <span>Bloo Agent Harness</span></h1>
+    <p class="lede">Every row of the harness capability catalog (v0.1), checked against TripPilot's current code. Each row says what TripPilot has today and what is still missing. Rows marked N/A only make sense for a multi-tenant Bloo platform, not a single-user travel app.</p>
+    <p class="meta">Evidence comes from <code>pam/backend</code> (main.py, agent/, tools/, toolbase.py, evals/) and <code>pam/frontend-next</code>. Status is read from code. After Batch 4: 287 backend tests and 33 frontend tests pass (re-run during hosting prep); steering, edit with branches and the backup-model chain were also checked live.</p>
+  </header>
+
+  <section class="summary" aria-label="Summary">
+    <div class="meter" id="meter" role="img"></div>
+    <div class="counts" id="counts"></div>
+    <div class="tiers" id="tiers"></div>
+  </section>
+
+  <section>
+    <div class="head"><span class="eyebrow">Catalog</span><h2>Row by row</h2>
+      <p>Filter by status or priority, or search any term.</p></div>
+    <div class="toolbar">
+      <div class="seg" id="segS" role="group" aria-label="Filter by status"></div>
+      <div class="seg" id="segP" role="group" aria-label="Filter by priority"></div>
+      <label for="q" hidden>Search rows</label>
+      <input id="q" type="search" placeholder="Search: MCP, hooks, compaction…" autocomplete="off">
+    </div>
+    <div id="groups"></div>
+    <div id="empty" class="empty" hidden>No rows match. Clear the search or pick "All".</div>
+  </section>
+
+  <section>
+    <div class="head"><span class="eyebrow">Proposal</span><h2>How to close the gaps</h2>
+      <p>"All of it" is roughly the harness spec's three phases. These batches order the applicable rows so each one ships green and committed before the next.</p></div>
+    <div class="plan">
+      <div class="card"><span class="tag">Batch 1 · done 27 Oct</span><h3>Safety and core loop</h3><ul>
+        <li>Untrusted-content wrapping for web, page and tool output</li>
+        <li>Prompt-injection check and PII masking on input</li>
+        <li>Token, cost and wall-clock budgets per run and per thread</li>
+        <li><code>ask_user</code> tool with option buttons</li>
+        <li>Permission rules file (allow / ask / deny) replacing the hard-coded set</li>
+        <li>Backoff honoring <code>retry-after</code>, context-overflow compact-and-retry</li>
+        <li>Idempotency keys on write tools; per-thread run lock</li>
+        <li>Agent Skills loader (<code>SKILL.md</code>); replace the Bloo leftover skills</li>
+        <li><code>AGENTS.md</code> instruction file; built-in <code>/clear /compact /cost /help</code></li>
+        <li>CLI: TUI and headless <code>-p</code></li>
+      </ul></div>
+      <div class="card"><span class="tag">Batch 2 · done 28 Oct</span><h3>Claude Code behaviours</h3><ul>
+        <li>Plan mode with approval</li>
+        <li>Hooks: events, matchers, http / function / prompt handlers, failMode</li>
+        <li>Remote MCP client and a TripPilot MCP server</li>
+        <li>Long-term per-user memory with view / forget</li>
+        <li>Rewind and fork, thread search and export</li>
+        <li>Background and scheduled runs, notifications</li>
+        <li>Approve-always rules, loop detection, circuit breaker</li>
+        <li>Model roles per agent, capability registry, eval CI gate</li>
+      </ul></div>
+      <div class="card"><span class="tag">Batch 3 · done 28 Oct</span><h3>Last missing P0 rows</h3><ul>
+        <li>Permission modes: default, accept-writes, plan, autonomous</li>
+        <li>Layered <code>settings.json</code> with locked keys</li>
+        <li>Session snapshot with <code>/refresh</code></li>
+        <li>CLI: <code>trippilot settings</code>, <code>trippilot session</code>, <code>--mode</code></li>
+      </ul></div>
+      <div class="card"><span class="tag">Batch 4 · done 28 Oct</span><h3>P0 rows that fit the app</h3><ul>
+        <li>Ordered backup models, malformed-call cap, sub-agent budgets</li>
+        <li>Clearing old tool results, stale task-list and mode reminders</li>
+        <li>Send now (steer a running answer), edit with a version picker</li>
+        <li><code>/model /doctor /export /style</code>, <code>/cost</code> roll-ups</li>
+        <li>Tool contract fields, output styles, researcher and planner</li>
+      </ul></div>
+      <div class="card"><span class="tag">Batch 5 · next</span><h3>P1 and P2 parity</h3><ul>
+        <li>Prompt caching, tool schemas on demand, custom commands from files</li>
+        <li>MCP prompts, front-end tools, per-model tuning, stream reconnect</li>
+        <li>Output checks, red-team suite, background sub-agents, context meter</li>
+      </ul></div>
+      <div class="card lead"><span class="tag">Batch 6 · platform · needs a decision</span><h3>Only if TripPilot becomes a Bloo product</h3><ul>
+        <li>Plugins and marketplace, <code>.bloo/</code> loader and adapters</li>
+        <li>Multi-tenant scopes, locks, admin console, SSO / SCIM</li>
+        <li>A2A, agent teams, deterministic workflows</li>
+        <li>Context meter, BYO keys, signed rollouts</li>
+      </ul></div>
+    </div>
+    <p class="note">Batch 6 changes what TripPilot is (a single-user demo on 127.0.0.1) and reverses some deliberate Phase 0 security choices, such as removing plugin execution and the admin page. It needs a product decision before any code.</p>
+  </section>
+
+  <footer>Generated from TripPilot source on 28 Oct 2026. Source catalog: Bloo Agent Harness capability requirements v0.1 (26 Oct 2026).</footer>
+</div>
+
+<script>
+// [capability, priority, status, what TripPilot has, what's missing]
+const G = [
+ ["Agent loop & planning", [
+  ["Tool-use loop","P0","done","Deep Agents loop, SSE token and tool events, parallel tool calls (prompt enforces them)",""],
+  ["Task list","P0","done","TodoListMiddleware, todo_update SSE, live todo in the activity panel, reminder when the list goes stale",""],
+  ["Plan mode","P1","done","Plan first in the mode picker or /mode plan: read-only research graph, plan card to approve, edit or send back",""],
+  ["Interrupt & steer","P0","done","Stop button; Send now adds a queued message to the running turn before its next model call",""],
+  ["Ask the user","P0","done","ask_user tool pauses on an interrupt; option buttons in the web UI, numbered choices in the CLI; the next message answers",""],
+  ["Effort / thinking","P1","part","Thinking streamed as thinking_delta and shown collapsed","No per-agent or per-session effort setting"],
+  ["System reminders","P1","done","Current date added to each turn (_with_date); mode and stale-task-list reminders added per model call",""]]],
+ ["Context engineering", [
+  ["Layered system prompt","P0","done","Langfuse prompts with code fallback, date, AGENTS.md, skill index, safety rules, output style (outputStyle, /style)",""],
+  ["Auto-compaction","P0","done","Summarization middleware, /compact [focus], compact-and-retry on overflow, auto-compact past ~80% of the window",""],
+  ["Tool-result hygiene","P0","done","Large results evicted to the virtual FS; old tool results cleared past context.clearToolResultsAt tokens",""],
+  ["Progressive disclosure","P1","miss","24 tools, under the ~30 threshold","tool_search and lazy schemas"],
+  ["Context isolation","P0","done","3 sub-agents research in their own context and return summaries",""],
+  ["Prompt caching","P1","miss","","Stable prefix and provider cache breakpoints"],
+  ["Context meter","P2","miss","","/context and a UI indicator"]]],
+ ["Tools & virtual workspace", [
+  ["Virtual filesystem","P0","part","CompositeBackend: per-thread scratch files, read-only /skills/ and /memory/","No per-user /memories/ or per-tenant /shared/"],
+  ["SaaS connectors","P0","part","24 native tools plus any remote MCP server in mcp.json (mcp__server__tool)","No OpenAPI-generated connectors"],
+  ["Tool contract","P0","done","register_tool(risk, idempotent, timeout) on every tool; timeout enforced; read-tool cache",""],
+  ["Web","P1","part","web_lookup (Wikipedia, Serper, DDG) and page_reader","Fetched content not summarized by a small model or marked untrusted"],
+  ["Front-end tools","P1","miss","","Browser-side tools through assistant-ui"],
+  ["Attachments & outputs","P1","done","Image uploads; PDF and .ics artifacts with download cards",""],
+  ["Tool UI","P1","done","ToolCards, WeatherChart, BudgetChart, place views, approval cards",""]]],
+ ["Subagents & multi-agent", [
+  ["Subagents","P0","done","destination_researcher, logistics_planner, booking_agent, plus agents/*.md (frontmatter + prompt) installed with trippilot add",""],
+  ["Built-ins","P0","done","General-purpose, researcher (read-only) and planner sub-agents",""],
+  ["Model per agent","P0","done","models.json agents: role or provider/model per sub-agent",""],
+  ["Nesting limits","P0","done","Recursion limit 35, 4 tool calls per run, per-sub-agent tool cap and time budget",""],
+  ["Parallel & background","P1","part","Several task calls per turn; background runs with notifications","Background sub-agents"],
+  ["Deterministic workflows","P2","miss","",""],
+  ["Agent teams / A2A","P2","miss","",""]]],
+ ["Skills", [
+  ["Agent Skills spec","P0","done","skills/<name>/SKILL.md: family-trip, monsoon-travel, budget-weekend (+ references/)",""],
+  ["Progressive loading","P0","done","Deep Agents SkillsMiddleware: index in prompt, body read on demand from /skills/",""],
+  ["Invocation","P0","done","Picked by the model, or run on purpose with /skill-name request",""],
+  ["Scoping","P0","na","Single user, single scope",""],
+  ["Scripts","P1","na","No shell by design",""]]],
+ ["Commands", [
+  ["Built-in commands","P0","done","/help /cost /compact /clear /skills /permissions /mode /refresh /model /doctor /export /style /hooks /memory /mcp /background /schedule /runs on web and CLI",""],
+  ["Same on both surfaces","P0","done","Commands are handled by the backend, so web and CLI share them",""],
+  ["Custom commands","P1","miss","","commands/<name>.md with $ARGUMENTS"],
+  ["MCP prompts","P1","miss","","Needs MCP"]]],
+ ["Memory & instructions", [
+  ["Instruction files","P0","done","memory/AGENTS.md (CLAUDE.md alias) loaded every run, read-only for the agent","Single scope only"],
+  ["Long-term memory","P1","done","Per-user facts across chats; remember tool; view and forget in the Trip panel and /memory",""],
+  ["Memory hygiene","P1","done","Secrets masked, near-duplicates merged, TTL expiry, cap, /forget, export and purge",""]]],
+ ["Hooks", [
+  ["Events","P1","done","All 12 Claude Code events fired",""],
+  ["Matchers","P1","done","Regex on tool name",""],
+  ["Handler types","P1","done","http (HMAC-signed), function (registered), prompt (fast-model rubric); command reported unsupported",""],
+  ["Decisions","P1","done","deny / ask / updatedInput / additionalContext; block prompts; Stop can continue once; continue:false",""],
+  ["Execution","P1","done","Parallel, per-hook timeout, failMode open|closed, Langfuse span per hook",""],
+  ["Sources","P1","part","hooks/hooks.json","Plugin and skill-frontmatter hooks"]]],
+ ["Plugins & marketplace", [
+  ["Plugin package","P1","miss","Plugin execution removed in Phase 0 for safety",""],
+  ["Namespacing","P1","miss","",""],
+  ["Marketplaces","P1","miss","",""],
+  ["Lifecycle","P1-P2","miss","",""]]],
+ ["MCP", [
+  ["Transports","P0","done","Streamable HTTP and SSE; stdio refused",""],
+  ["Config","P0","done","mcp.json mcpServers with ${ENV} expansion",""],
+  ["Auth","P0","part","Bearer / header auth from env","MCP OAuth 2.1 per user"],
+  ["Governance","P0","done","permissions rules, readOnlyHint → ask, output cap, untrusted, circuit breaker, down servers skipped",""],
+  ["Be an MCP server","P0","done","TripPilot tools at /mcp/ with readOnlyHint; actions opt-in",""],
+  ["Features","P0-P1","part","Tools","MCP resources and prompts"]]],
+ ["Permissions & guardrails", [
+  ["Permission rules","P0","done","permissions.json allow / ask / deny with tool and argument globs; deny > ask > allow; GET /api/permissions",""],
+  ["Modes","P0","done","default (writes ask), accept-writes, plan, autonomous per chat; mode picker in the composer, /mode, trippilot --mode; admins can turn autonomous off",""],
+  ["Risk tiers","P0","done","Email, reminder and bookings always pause for approval",""],
+  ["Input guardrails","P0","part","Travel-only scope gate, injection patterns refused, cards / Aadhaar / PAN / PINs / keys masked before the agent","No moderation model"],
+  ["Untrusted content","P0","done","Web, guide, places and page results scrubbed of instruction-like text and marked UNTRUSTED; rule in every prompt",""],
+  ["Budgets","P0","done","Per run: tokens, estimated cost, seconds, tool calls. Per chat: lifetime tokens. Stops with an answer from findings",""],
+  ["Output guardrails","P1","part","'Estimated' and SIMULATED honesty rules in the prompt","PII redaction and citation checks on output"],
+  ["Loop detection","P1","done","Repeated identical calls or error streaks stop the run with an answer",""],
+  ["Policy files","P1","part","permissions.json","Declarative guardrails/*.yaml"]]],
+ ["Human-in-the-loop", [
+  ["Tool approval","P0","done","Approve, edit args or reject with reason; resumes the same message",""],
+  ["Approve-always","P1","done","Always allow writes permissions.local.json; team locks win; /permissions reset",""],
+  ["Async approval","P1","done","Background runs wait in a checkpoint and notify; approve from the chat",""],
+  ["Plan approval","P1","done","Plan card: approve, edit and approve, or send back",""]]],
+ ["Sessions & state", [
+  ["Durable threads","P0","done","SQLite checkpointer; transcript with tool activity persisted","Postgres only needed at scale"],
+  ["Resume anywhere","P0","done","Web thread reload; CLI --continue / --resume; GET /api/threads/{id}/pending",""],
+  ["Branch & edit","P0","done","Regenerate, rewind, fork; edit a past message into a new version with a ‹ 1/2 › picker",""],
+  ["Concurrency","P0","done","One active run per chat (a second message waits, then reports busy) plus the global limit",""],
+  ["Rewind / fork","P1","done","Fork or rewind from any answer; checkpoint copied; side effects not undone (UI says so)",""],
+  ["Titles & search","P1","done","Auto titles, rename, archive, message-text search, Markdown / JSON export",""],
+  ["Retention","P1","part","Hard delete of a thread","Retention policy"]]],
+ ["Model layer", [
+  ["Providers","P0","done","Gemini, OpenRouter, Groq, Cerebras, Cohere, plus mock",""],
+  ["Model roles","P0","done","strong / fast / subagent-default in models.json",""],
+  ["Capability registry","P0","done","Window, tools, vision, reasoning, price; the harness adapts",""],
+  ["Fallback chain","P0","done","Backoff, then fallbackModels in order (providers without a key skipped)",""],
+  ["Per-model tuning","P1","miss","",""],
+  ["Model certification","P1","done","eval_gate --live --certify; PAM_REQUIRE_CERTIFIED",""],
+  ["BYO keys","P2","na","",""]]],
+ ["Failure handling & reliability", [
+  ["Rate limits, 5xx, overload","P0","done","Backoff with jitter honoring retry-after, then the fallback model, then a clear error",""],
+  ["Context overflow","P0","done","Compact the chat and retry once, then tell the user",""],
+  ["Malformed tool call","P0","done","Validation and parse errors go back to the model, at most 3 per run",""],
+  ["Tool error","P0","done","Errors returned as results; 30 s cap; loop never crashes",""],
+  ["Dangling tool calls","P0","done","Deep Agents patch-tool-calls middleware",""],
+  ["Side-effect safety","P0","done","Repeat save / email / reminder / booking with identical args in a chat replays the first result; bookings sandboxed",""],
+  ["Bad extension","P0","done","Invalid SKILL.md files skipped and listed at /api/skills/problems; bad permissions.json falls back to defaults",""],
+  ["Runaway","P0","done","Budgets end the run gracefully with a summary of what was found",""],
+  ["Connector or MCP down","P1","done","Circuit breaker per tool; unreachable MCP servers skipped and reported",""],
+  ["Hook failure","P1","done","failMode and timeouts",""],
+  ["Stream drop","P1","part","Transcript replayed on reload","Live reconnect from last event"]]],
+ ["Observability, evals & cost", [
+  ["Tracing","P0","done","Langfuse session = thread, user id, tags, spans",""],
+  ["Cost & usage","P0","done","Usage per answer; /cost for the chat plus today, 7 days, all time and by model",""],
+  ["Feedback","P0","done","Thumbs up / down become Langfuse scores",""],
+  ["Privacy","P0","done","mask_data redacts keys, tokens and emails in traces",""],
+  ["Prompt management","P1","done","4 prompts with production label (push_prompts.py)",""],
+  ["Evals","P1","done","trippilot-v1 dataset, run_experiment.py, judge rubric",""],
+  ["CI gate","P1","done","eval_gate.py (exits non-zero) + GitHub Actions workflow","Needs a GitHub remote to run in CI"],
+  ["Online evals","P1","part","Rule scorers after every trace","Sampled LLM judges"]]],
+ ["Surfaces", [
+  ["Web (assistant-ui)","P0","done","Thread, list, composer, attachments, slash menu, tool UIs, approvals, todo, sub-agent activity",""],
+  ["CLI","P0","done","pam/cli/trippilot.py: interactive chat and headless -p with text / json / stream-json",""],
+  ["API / SDK","P0","part","REST + SSE","Python / TS SDK"],
+  ["Notifications","P1","done","In-app bell, Notification hook, optional email",""]]],
+ ["Background, scheduled & event-driven work", [
+  ["Background runs","P1","done","/background and POST /api/runs; notified when done",""],
+  ["Schedules","P1","done","Cron schedules (/schedule, /api/schedules)",""],
+  ["Event triggers","P1","done","triggers.json + POST /api/triggers/<name>",""],
+  ["Run monitor","P1","done","/runs, GET /api/runs, cancel and retry",""]]],
+ ["Multi-tenancy & layered config", [
+  ["Scopes","P0","na","Single user",""],
+  ["Settings","P0","done","settings.json + settings.local.json + PAM_* env, with locked keys: model, env, permissions, hooks, budgets, guardrails, modelRoles; trippilot settings","enabledPlugins and marketplaces (no plugins)"],
+  ["Isolation","P0","na","",""],
+  ["Session snapshot","P0","done","Prompts, rules, hooks, tools, agents, MCP servers and skills frozen per chat; /refresh shows what changed and adopts it",""],
+  ["Admin console","P1","na","Removed in Phase 0",""]]],
+ ["Security & compliance", [
+  ["Identity","P0","part","Shared X-PAM-Token, 127.0.0.1 only","SSO / OIDC"],
+  ["Delegated access","P0","na","",""],
+  ["Secrets","P0","done",".env is 600 and git-ignored; masked in traces",""],
+  ["Audit log","P0","done","hooks.log and runs.log record every tool call",""],
+  ["Data protection","P0","part","Localhost only, SSRF guard","Encryption at rest"],
+  ["Red-team suite","P1","part","Scope tests (test_scope.py)","Injection and exfiltration tests"],
+  ["Compliance","P1","na","",""]]],
+ ["Native integration with Bloo SaaS", [
+  ["Product action packs","P0","na","",""],
+  ["Shared identity","P0","na","",""],
+  ["Context injection","P1","na","",""],
+  ["Generative UI","P1","done","Day cards, place chips, budget and weather charts",""],
+  ["Deep links","P1","part","Source links on answers","Links to saved trips"]]],
+ ["Developer & admin experience", [
+  ["Validate","P0","done","eval_gate.py checks every extension file; /api/*/problems endpoints",""],
+  ["Local overlay","P1","na","",""],
+  ["Publish","P1","na","",""],
+  ["Rollout","P1","na","",""],
+  ["Scaffolding","P2","na","",""]]]
+];
+
+const LABEL = {done:"Done", part:"Partial", miss:"Missing", na:"N/A"};
+const COLOR = {done:"var(--done)", part:"var(--part)", miss:"var(--miss)", na:"var(--na)"};
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const tiers = p => p.split("-");
+const all = G.flatMap(([g, rows]) => rows.map(r => ({g, cap:r[0], p:r[1], s:r[2], has:r[3], gap:r[4]})));
+const tally = list => { const c = {done:0, part:0, miss:0, na:0}; list.forEach(r => c[r.s]++); return c; };
+const bar = (c, n) => ["done","part","miss","na"].map(k => `<i style="width:${(c[k]/n*100).toFixed(2)}%;background:${COLOR[k]}"></i>`).join("");
+
+const c = tally(all);
+const meter = document.getElementById("meter");
+meter.innerHTML = bar(c, all.length);
+meter.setAttribute("aria-label", `${c.done} done, ${c.part} partial, ${c.miss} missing, ${c.na} not applicable of ${all.length}`);
+document.getElementById("counts").innerHTML = `<span><b>${all.length}</b>&nbsp;rows</span>` +
+  ["done","part","miss","na"].map(k => `<span><i class="dot" style="background:${COLOR[k]}"></i>${c[k]} ${LABEL[k]}</span>`).join("");
+document.getElementById("tiers").innerHTML = ["P0","P1","P2"].map(t => {
+  const l = all.filter(r => tiers(r.p).includes(t)), tc = tally(l), app = l.length - tc.na;
+  return `<div class="tier"><b>${t}</b><div class="meter">${bar(tc, l.length)}</div>
+    <small>${tc.done} done · ${tc.part} partial · ${tc.miss} missing${tc.na ? ` · ${tc.na} N/A` : ""} — ${app ? Math.round(tc.done/app*100) : 0}% of applicable done</small></div>`;
+}).join("");
+
+const groupsEl = document.getElementById("groups");
+groupsEl.innerHTML = G.map(([g, rows], i) => {
+  const gc = tally(all.filter(r => r.g === g));
+  return `<div class="group" data-g="${i}"><div class="group-head"><h3>${esc(g)}</h3>
+    <span class="mini">${gc.done}/${rows.length - gc.na} done</span></div>
+    <div class="rows">${all.filter(r => r.g === g).map(r => `
+      <div class="row" data-s="${r.s}" data-p="${r.p}" data-t="${esc((r.cap+" "+r.has+" "+r.gap+" "+g).toLowerCase())}">
+        <div class="cap">${esc(r.cap)}</div>
+        <div class="ev">${r.has ? esc(r.has) : "<span style='color:var(--muted)'>Nothing yet</span>"}${r.gap ? `<span class="gap"><b>Missing:</b> ${esc(r.gap)}</span>` : ""}</div>
+        <span class="p ${tiers(r.p)[0]}">${r.p.replace("-","–")}</span>
+        <span class="st ${r.s}">${LABEL[r.s]}</span>
+      </div>`).join("")}</div></div>`;
+}).join("");
+
+const rowsEl = [...document.querySelectorAll(".row")];
+let fs = "all", fp = "all";
+try { fs = localStorage.getItem("gap-s") || "all"; fp = localStorage.getItem("gap-p") || "all"; } catch (e) {}
+const segS = document.getElementById("segS"), segP = document.getElementById("segP"), q = document.getElementById("q");
+segS.innerHTML = [["all","All",all.length], ...["miss","part","done","na"].map(k => [k, LABEL[k], c[k]])]
+  .map(([v,l,n]) => `<button type="button" id="s-${v}" data-v="${v}">${l}<span class="n">${n}</span></button>`).join("");
+segP.innerHTML = [["all","Any"],["P0","P0"],["P1","P1"],["P2","P2"]]
+  .map(([v,l]) => `<button type="button" id="p-${v}" data-v="${v}">${l}</button>`).join("");
+
+function apply() {
+  const term = q.value.trim().toLowerCase(); let shown = 0;
+  rowsEl.forEach(r => {
+    const ok = (fs === "all" || r.dataset.s === fs) && (fp === "all" || tiers(r.dataset.p).includes(fp)) && (!term || r.dataset.t.includes(term));
+    r.hidden = !ok; r.classList.remove("first"); if (ok) shown++;
+  });
+  document.querySelectorAll(".group").forEach(g => {
+    const vis = g.querySelectorAll(".row:not([hidden])"); g.hidden = !vis.length; if (vis[0]) vis[0].classList.add("first");
+  });
+  segS.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === fs));
+  segP.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === fp));
+  document.getElementById("empty").hidden = shown > 0;
+}
+segS.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; fs = b.dataset.v; try { localStorage.setItem("gap-s", fs); } catch (e) {} apply(); });
+segP.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; fp = b.dataset.v; try { localStorage.setItem("gap-p", fp); } catch (e) {} apply(); });
+q.addEventListener("input", apply);
+apply();
+</script>

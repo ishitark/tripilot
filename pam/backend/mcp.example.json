@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "example-maps": {
+      "type": "http",
+      "url": "https://maps.example.com/mcp",
+      "headers": { "Authorization": "Bearer ${MAPS_MCP_TOKEN}" },
+      "disabled": true
+    }
+  }
+}

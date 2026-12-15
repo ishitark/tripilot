@@ -1,0 +1,32 @@
+name: eval-gate
+# Blocks changes to prompts, skills, agents, hooks or models that break the offline evals.
+on:
+  pull_request:
+    paths: ["pam/**"]
+  push:
+    branches: [main]
+    paths: ["pam/**"]
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install backend
+        run: pip install -r pam/backend/requirements.txt pytest httpx
+      - name: Offline eval gate (tests, scope rules, extension files, prompt safety rules)
+        env:
+          PAM_PROVIDER: mock
+          PAM_SCHEDULER: "0"
+        run: python pam/scripts/eval_gate.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Frontend checks
+        working-directory: pam/frontend-next
+        run: npm ci && npx tsc --noEmit && npx vitest run && npx next build

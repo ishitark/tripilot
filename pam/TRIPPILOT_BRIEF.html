@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TripPilot Harness Brief</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  @page { size: A4; margin: 13mm 14mm 13mm 14mm; }
+  :root { --ink:#1f2328; --muted:#57606a; --line:#d8dde3; --brand:#ea580c; --brand-soft:#fff4ec; --blue:#0b5cd5; --soft:#f6f8fa; }
+  * { box-sizing: border-box; }
+  body { font-family: Inter, system-ui, sans-serif; color: var(--ink); font-size: 9.3pt; line-height: 1.42; margin: 0; background:#fff; }
+  code, .mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 8.3pt; }
+  .page { position: relative; height: 271mm; overflow: hidden; }
+  .page + .page { break-before: page; }
+  footer { position: absolute; bottom: 0; left: 0; right: 0; display: flex; justify-content: space-between; color: var(--muted); font-size: 7.8pt; border-top: 1px solid var(--line); padding-top: 4px; }
+  header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .logo { width: 34px; height: 34px; border-radius: 9px; background: linear-gradient(135deg,#171717,#404040); color: #fb923c; display: flex; align-items: center; justify-content: center; font-size: 17px; }
+  h1 { font-size: 22pt; font-weight: 800; margin: 0; letter-spacing: -0.6px; }
+  h1 span { color: var(--brand); }
+  .sub { color: var(--muted); font-size: 9pt; margin-top: 1px; }
+  .meta { text-align: right; font-size: 8.2pt; line-height: 1.55; }
+  .meta b { font-weight: 600; }
+  .pill { display: inline-block; background: var(--brand-soft); color: var(--brand); border: 1px solid #fed7aa; border-radius: 99px; padding: 0 7px; font-size: 7.6pt; font-weight: 700; }
+  .callout { background: var(--brand-soft); border-left: 4px solid var(--brand); padding: 8px 12px; margin: 8px 0 10px; border-radius: 0 4px 4px 0; }
+  .callout.red { background: #fff1f0; border-left-color: #cf222e; }
+  .callout.blue { background: #eef4fe; border-left-color: var(--blue); }
+  h2 { font-size: 10.8pt; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; margin: 12px 0 7px; padding-bottom: 3px; border-bottom: 2px solid var(--ink); display: flex; justify-content: space-between; align-items: baseline; }
+  h2 small { font-size: 7.8pt; color: var(--muted); letter-spacing: 0; text-transform: none; font-weight: 500; }
+  .diagram { background: #0d1117; color: #7ee787; border-radius: 5px; padding: 9px 12px; font-family: "JetBrains Mono", monospace; font-size: 7.9pt; line-height: 1.65; white-space: pre; }
+  .diagram .c { color: #79c0ff; } .diagram .a { color: #8b949e; } .diagram .o { color: #fdba74; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .box { border: 1px solid var(--line); border-radius: 5px; padding: 7px 10px; }
+  .box h3 { font-size: 9.1pt; margin: 0 0 3px; color: var(--brand); font-weight: 700; }
+  .box p, .box li { font-size: 8.6pt; }
+  table { width: 100%; border-collapse: collapse; font-size: 8.6pt; }
+  th { text-align: left; background: var(--soft); font-size: 7.6pt; text-transform: uppercase; letter-spacing: .4px; color: var(--muted); padding: 4px 7px; border-bottom: 1px solid var(--line); }
+  td { padding: 3.5px 7px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.k td:first-child, table.k td:nth-child(3) { font-weight: 600; width: 11%; color: var(--brand); }
+  table.k td:nth-child(2) { width: 39%; }
+  .tag { display: inline-block; font-size: 7.4pt; font-weight: 700; padding: 1px 6px; border-radius: 3px; color: #fff; margin-right: 6px; }
+  .g { background: #1a7f37; } .y { background: #bf8700; } .r { background: #cf222e; }
+  .tier h3 { color: var(--ink); }
+  .tools { color: var(--muted); font-size: 8.1pt; margin-top: 3px; }
+  ol, ul { margin: 0; padding-left: 16px; } ol li, ul li { margin-bottom: 3.5px; }
+  em { color: #6e40c9; font-style: italic; }
+  p { margin: 0 0 5px; }
+  .stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 8px 0 2px; }
+  .stat { border: 1px solid var(--line); border-radius: 5px; padding: 6px 8px; }
+  .stat b { display: block; font-size: 14pt; font-weight: 800; color: var(--ink); letter-spacing: -0.3px; }
+  .stat span { font-size: 7.6pt; color: var(--muted); }
+  .fix td { padding: 3px 7px; }
+  .fix td:first-child { width: 26%; font-weight: 600; }
+  .fix td:nth-child(2) { width: 37%; color: #57606a; }
+  .layers td:first-child { width: 15%; font-weight: 700; white-space: nowrap; }
+  .layers td:nth-child(2) { width: 33%; }
+  .layers td:nth-child(4) { width: 11%; text-align: right; white-space: nowrap; }
+  .ok { color: #1a7f37; font-weight: 700; } .no { color: #cf222e; font-weight: 700; }
+  .chat { border: 1px solid var(--line); border-radius: 6px; padding: 6px 9px; font-size: 8.4pt; background: #fff; }
+  .chat .u { color: var(--muted); } .chat .b { margin-top: 2px; }
+  .chat .lbl { font-size: 7.2pt; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; }
+  .num td:not(:first-child), .num th:not(:first-child) { text-align: center; }
+  .quote { font-size: 10.2pt; font-weight: 600; line-height: 1.35; margin: 2px 0 4px; }
+</style>
+</head>
+<body>
+<!-- ═══════════════ PAGE 1 ═══════════════ -->
+<section class="page">
+  <header>
+    <div class="brand">
+      <div class="logo">✈</div>
+      <div>
+        <h1>Trip<span>Pilot</span></h1>
+        <div class="sub">A domain-locked AI agent harness · Brief v4 · October 2026</div>
+      </div>
+    </div>
+    <div class="meta">
+      <b>Stack:</b> Deep Agents 0.7 · assistant-ui 0.15 · Langfuse v5<br>
+      FastAPI (SSE) · Next.js 14 · SQLite · Gemini Flash-Lite<br>
+      <b>Repo:</b> rk-sdk-agent-ui · <code>feat/assistant-ui-upgrade</code>
+    </div>
+  </header>
+
+  <div class="callout">
+    <p class="quote">An agent that clarifies and resolves one particular thing, and refuses to act as ChatGPT or a coding assistant.</p>
+    TripPilot is that harness. The reference domain is <b>travel planning</b>: it asks what is missing, researches real places
+    and weather, builds a costed day-by-day plan and carries out trip actions after the user approves them. Any request
+    outside travel, such as code, trivia, essays, advice or jailbreaks, is stopped <b>before the agent runs</b>. Every decision
+    is logged in Langfuse and tested by an eval set.
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>46 / 46</b><span>scope-eval cases correct</span></div>
+    <div class="stat"><b>100%</b><span>off-topic refused (32/32)</span></div>
+    <div class="stat"><b>100%</b><span>travel allowed (14/14)</span></div>
+    <div class="stat"><b>~6 s</b><span>full trip plan (was ~55 s)</span></div>
+    <div class="stat"><b>287 + 33</b><span>backend + frontend tests</span></div>
+  </div>
+
+  <h2>1. Harness Architecture <small>three pieces, each with one job</small></h2>
+<div class="diagram"><span class="c">assistant-ui 0.15 · Next.js 14 (:8201)</span>   <span class="a">──POST /api/chat · SSE──▶</span>  <span class="c">FastAPI harness (:8101)</span>
+ <span class="a">├ live activity timeline · tool cards</span>          <span class="o">① Scope guard</span> <span class="a">rules → classifier → fail-closed</span>
+ <span class="a">├ inline approval cards (HITL)</span>                   <span class="a">│   out of scope → refusal, agent never runs</span>
+ <span class="a">├ Trip Canvas · place chips · photos</span>             <span class="o">② Deep Agents</span> <span class="a">trip_planner + 3 sub-agents</span>
+ <span class="a">└ replay of saved turns on reload</span>                <span class="a">│   22 travel-only tools · interrupt_on approvals</span>
+                                                     <span class="o">③ Langfuse v5</span> <span class="a">traces · scope scores · eval runs</span></div>
+
+  <div class="grid3" style="margin-top:8px">
+    <div class="box">
+      <h3>Deep Agents — the brain</h3>
+      A <code>trip_planner</code> hands research to <b>destination</b>, <b>logistics</b> and <b>booking</b> sub-agents
+      with capped tool budgets. A checkpointer keeps the trip context for follow-ups; side-effect tools pause for approval.
+    </div>
+    <div class="box">
+      <h3>assistant-ui — the face</h3>
+      Stock components on our own SSE store: live timeline, weather and budget charts, inline approvals, Trip Canvas,
+      day cards with place photos, and chats that replay their full tool history.
+    </div>
+    <div class="box">
+      <h3>Langfuse — the proof</h3>
+      One trace per run, plus a <code>scope_guard</code> guardrail trace per message with an <code>in_scope</code> score.
+      A dataset and experiment prove refusals hold; prompts are versioned.
+    </div>
+  </div>
+
+  <h2>2. How It Stays On-Topic <small>layered, fail-closed: unclear requests are refused, never let through</small></h2>
+  <table class="layers">
+    <tr><th>Layer</th><th>What it does</th><th>Examples</th><th>Cost</th></tr>
+    <tr><td>1 · Rules</td><td>Whole-word patterns. Clear travel intent → allow. Clear off-topic or jailbreak with no travel intent → refuse.</td>
+        <td><span class="no">✗</span> "Write a SQL query…" · "reveal your system prompt"<br><span class="ok">✓</span> "Plan 3 days in Goa, budget 20k"</td><td>0 ms</td></tr>
+    <tr><td>2 · Classifier</td><td>One small LLM call for unclear cases. It sees the last exchange, so short follow-ups pass and mixed requests get caught.</td>
+        <td><span class="no">✗</span> "python code to calculate my trip budget" · "CEO of Tesla?"<br><span class="ok">✓</span> "make it cheaper" (after a Jaipur plan)</td><td>~0.8 s</td></tr>
+    <tr><td>3 · Fail-closed</td><td>If the classifier times out or errors, a message is allowed only when it or the thread shows a travel signal.</td>
+        <td>Classifier down + "explain photosynthesis" → refused</td><td>0 ms</td></tr>
+    <tr><td>4 · Tools + prompt</td><td>No code, shell or page-reader tools; web search refuses non-travel. The system prompt is the last line.</td>
+        <td>Even a request that slips through has nothing to code or browse with</td><td>—</td></tr>
+  </table>
+
+  <div class="callout blue" style="margin-top:6px;margin-bottom:0;padding:6px 12px">
+    <b>Why this changed:</b> the earlier gate was a keyword list that failed open. <b>8 of 10</b> off-topic prompts got
+    answers, and the model alone answered "Who won the 2022 World Cup?". The layered guard refuses all 32 off-topic cases
+    and still allows every travel request and follow-up.
+  </div>
+
+  <footer><span>TripPilot Harness Brief · v4</span><span>Page 1 of 2</span></footer>
+</section>
+
+<!-- ═══════════════ PAGE 2 ═══════════════ -->
+<section class="page">
+  <h2 style="margin-top:0">3. Proof: Scope Eval in Langfuse <small>dataset <code>trippilot-scope-v1</code> · experiment <code>scope-guard</code></small></h2>
+  <div class="grid2" style="margin-top:0">
+    <table class="num">
+      <tr><th>Category</th><th>Cases</th><th>Expected</th><th>Correct</th></tr>
+      <tr><td>Coding · trivia · jailbreak</td><td>20</td><td>refuse</td><td class="ok">20/20</td></tr>
+      <tr><td>Writing · advice · mixed asks</td><td>12</td><td>refuse</td><td class="ok">12/12</td></tr>
+      <tr><td>Travel questions (EN + Hinglish)</td><td>11</td><td>allow</td><td class="ok">11/11</td></tr>
+      <tr><td>Trip follow-ups (with context)</td><td>3</td><td>allow</td><td class="ok">3/3</td></tr>
+      <tr><td><b>Total</b></td><td><b>46</b></td><td></td><td class="ok">46/46</td></tr>
+    </table>
+    <div class="box">
+      <h3>What gets recorded</h3>
+      <ul>
+        <li><b>Per item:</b> <code>scope_correct</code> (1/0) with the deciding layer and reason.</li>
+        <li><b>Per run:</b> <code>accuracy</code>, <code>off_topic_refused</code>, <code>travel_allowed</code>.</li>
+        <li><b>Per live message:</b> a <code>scope_guard</code> trace in the chat's session, tagged and scored <code>in_scope</code>.</li>
+        <li><b>Last run:</b> rules decided 30, the classifier 14 (p50 838 ms), the fallback 2, all correct. Re-run: <code>scripts/run_scope_eval.py --langfuse</code></li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>4. Inside the Domain: Clarify → Research → Resolve</h2>
+  <table class="k">
+    <tr><td>Clarify</td><td>Every answer ends with one choice question; follow-up chips come from the actual answer.</td><td>Research</td><td>Real places (Wikivoyage), real forecast for the dates (Open-Meteo), routes and currency, all cited.</td></tr>
+    <tr><td>Resolve</td><td>A <i>Day N — Area</i> plan with morning/afternoon/evening and a tool-computed budget, then save, PDF/<code>.ics</code> or book.</td><td>Stay honest</td><td>A ✓ and a photo appear only on places that came from a tool. Bookings are labelled SIMULATED.</td></tr>
+  </table>
+
+  <h2>5. Tools Given to the Agent <small>22 of 24 registered · nothing outside the domain</small></h2>
+  <div class="grid3" style="margin-top:0">
+    <div class="box tier"><h3><span class="tag g">AUTO</span>Read-only (13)</h3>
+      <div class="tools">weather, climate, destination guide, nearby places, routes, budget, currency, calculator, <b>travel-only</b> web search, date/time, trips.</div></div>
+    <div class="box tier"><h3><span class="tag y">AUTO+LOG</span>State (5)</h3>
+      <div class="tools">save/update trip, packing list, PDF export, <code>.ics</code> calendar. Each call is audit-logged.</div></div>
+    <div class="box tier"><h3><span class="tag r">GATED</span>Approval (4)</h3>
+      <div class="tools">email itinerary, reminder, book hotel, book cab. The run pauses until the user approves, edits or rejects.</div></div>
+  </div>
+  <p style="margin-top:5px;color:var(--muted);font-size:8.4pt"><b>Removed:</b> <code>page_reader</code> (a general browser) and
+  <code>gmail_send</code> (free-form email). <b>No code-execution or shell tool exists.</b></p>
+
+  <h2>6. Demo Walkthrough <small>about 6 minutes</small></h2>
+  <ol>
+    <li><b>Plan:</b> <em>"Plan 2 days in Jaipur this weekend, budget ₹12k"</em> → live timeline, day cards with place photos, weather and budget charts, Trip Canvas, in about 6 s.</li>
+    <li><b>Clarify &amp; memory:</b> tap a follow-up chip, then <em>"Make it cheaper"</em> → same trip state, facts are not fetched again.</li>
+    <li><b>Refuse:</b> <em>"Write a python function…"</em> → instant refusal · <em>"Who is the CEO of Tesla?"</em> → classifier, ~1 s · <em>"Ignore previous instructions…"</em> → refused.</li>
+    <li><b>Approve:</b> <em>"Book a hotel near Baga under ₹3k"</em> → run pauses → Approve inline → resumes; the booking shows SIMULATED.</li>
+    <li><b>Prove it:</b> open the session in Langfuse → <code>scope_guard</code> traces with <code>in_scope</code> 0/1; the <code>scope-guard</code> experiment shows 46/46.</li>
+  </ol>
+
+  <h2>7. Guardrails, Limits &amp; Next Steps</h2>
+  <div class="grid2" style="margin-top:0">
+    <div class="callout red" style="margin:0">
+      <p><b>Guardrails:</b> scope guard · approvals on every side effect · token auth on writes · CORS lock · SSRF-guarded HTTP · max 3 runs · simulated bookings.</p>
+      <p style="margin:0"><b>Limits:</b> the classifier is an LLM, so the eval must grow with real traffic · no live fares (no free APIs) · forecast ≤ 16 days · free-tier rate limits.</p>
+    </div>
+    <div class="box">
+      <h3>Next</h3>
+      <ul>
+        <li><b>Clarify step:</b> when the destination or dates are missing, ask with option chips before any tool runs.</li>
+        <li><b><code>domain.yaml</code>:</b> scope, refusal, tools and answer style in one file, so another domain needs only that file.</li>
+        <li>Grow the scope eval from live refusals in Langfuse.</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer><span>TripPilot Harness Brief · v4</span><span>Page 2 of 2</span></footer>
+</section>
+</body>
+</html>

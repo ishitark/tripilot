@@ -1,0 +1,41 @@
+# Render Blueprint: TripPilot demo backend on the free web service plan.
+services:
+  - type: web
+    name: tripilot-backend
+    runtime: python
+    plan: free
+    rootDir: pam/backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT --workers 1
+    healthCheckPath: /api/health
+    autoDeployTrigger: commit
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: DEMO_MODE
+        value: "1"
+      - key: PAM_MAX_RUNS
+        value: "2"
+      # Secrets and per-account values: Render asks you for these when you create the Blueprint.
+      - key: DEMO_ACCESS_TOKEN
+        sync: false
+      - key: DEMO_FRONTEND_ORIGIN
+        sync: false
+      - key: PAM_TOKEN
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: MISTRAL_API_KEY
+        sync: false
+      - key: COHERE_API_KEY
+        sync: false
+      - key: CONN_SERPER_KEY
+        sync: false
+      - key: LANGFUSE_PUBLIC_KEY
+        sync: false
+      - key: LANGFUSE_SECRET_KEY
+        sync: false
+      - key: LANGFUSE_HOST
+        sync: false

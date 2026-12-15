@@ -1,0 +1,29 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "start",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "legacy/rk-sdk-agent-ui",
+        "run",
+        "start"
+      ],
+      "port": 3000
+    },
+    {
+      "name": "trippilot-backend",
+      "runtimeExecutable": "pam/backend/.venv/bin/python",
+      "runtimeArgs": ["pam/backend/main.py"],
+      "port": 8101
+    },
+    {
+      "name": "trippilot-web",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["--prefix", "pam/frontend-next", "next", "start", "pam/frontend-next", "-H", "127.0.0.1", "-p", "8201"],
+      "port": 8201,
+      "url": "http://127.0.0.1:8201"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [],
+    "ask": [],
+    "deny": [
+      "gmail_send",
+      "page_reader"
+    ]
+  },
+  "locked": []
+}

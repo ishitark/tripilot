@@ -1,0 +1,16 @@
+fastapi>=0.110
+uvicorn>=0.29
+pydantic>=2.0
+python-multipart>=0.0.18
+langfuse>=4.0
+deepagents>=0.7
+langchain>=1.0
+langchain-openai>=1.0
+langchain-google-genai>=2.0
+langchain-anthropic>=0.3
+fpdf2
+icalendar
+aiosqlite
+langgraph-checkpoint-sqlite
+mcp>=1.10,<2
+langchain-mcp-adapters>=0.1

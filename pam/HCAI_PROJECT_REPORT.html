@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TripPilot — HCAI Mini Project</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  @page { size: A4; margin: 14mm 15mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Inter, system-ui, sans-serif; color: #1f2328; font-size: 9.4pt; line-height: 1.45; background: #fff; }
+  code, .mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 8.4pt; background: #f6f8fa; padding: 0 3px; border-radius: 3px; }
+  .page { position: relative; width: 100%; min-height: 258mm; page-break-after: always; padding-bottom: 14mm; }
+  .page:last-child { page-break-after: auto; }
+  footer { position: absolute; bottom: 0; left: 0; right: 0; display: flex; justify-content: space-between; color: #57606a; font-size: 7.8pt; border-top: 1px solid #d8dde3; padding-top: 4px; }
+
+  /* cover */
+  .cover { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; min-height: 258mm; }
+  .cover .logo { width: 58px; height: 58px; border-radius: 14px; background: linear-gradient(135deg,#171717,#404040); color: #fb923c; display: flex; align-items: center; justify-content: center; font-size: 28px; margin-bottom: 18px; }
+  .cover h1 { font-size: 27pt; font-weight: 800; letter-spacing: -0.8px; }
+  .cover h1 span { color: #ea580c; }
+  .cover .tagline { color: #57606a; font-size: 11pt; margin-top: 4px; }
+  .cover .rule { width: 64px; height: 3px; background: #ea580c; border-radius: 2px; margin: 22px auto; }
+  .cover .kind { font-size: 10pt; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: #ea580c; }
+  .cover .prog { font-size: 13pt; font-weight: 600; margin-top: 6px; }
+  .cover .group { margin-top: 30px; font-size: 11.5pt; }
+  .cover .group .lbl { font-size: 8.4pt; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; color: #57606a; margin-bottom: 8px; }
+  .cover .group .names { font-weight: 700; font-size: 13pt; line-height: 1.7; }
+  .cover .rolls { margin-top: 18px; font-size: 11pt; color: #1f2328; }
+  .cover .rolls b { font-weight: 700; }
+
+  /* content pages */
+  h2 { font-size: 12.5pt; font-weight: 800; margin: 0 0 7px; letter-spacing: -0.2px; }
+  h2 small { font-weight: 500; color: #57606a; font-size: 8.8pt; }
+  h3 { font-size: 9.6pt; font-weight: 700; margin: 0 0 3px; color: #ea580c; }
+  section { margin-bottom: 11px; }
+  p { margin-bottom: 5px; }
+  ul, ol { margin: 3px 0 5px 16px; }
+  li { margin-bottom: 2px; }
+  table { width: 100%; border-collapse: collapse; font-size: 8.6pt; margin: 4px 0; }
+  th { text-align: left; background: #f6f8fa; font-size: 7.6pt; text-transform: uppercase; letter-spacing: .4px; color: #57606a; padding: 4px 7px; border-bottom: 1px solid #d8dde3; }
+  td { padding: 4px 7px; border-bottom: 1px solid #d8dde3; vertical-align: top; }
+  .diagram { font-family: "JetBrains Mono", monospace; font-size: 7.4pt; line-height: 1.42; background: #0d1117; color: #c9d1d9; border-radius: 7px; padding: 8px 10px; overflow: hidden; white-space: pre; margin: 4px 0 7px; }
+  .diagram .c { color: #79c0ff; } .diagram .a { color: #8b949e; } .diagram .o { color: #ffa657; } .diagram .g { color: #7ee787; }
+  .stats { display: flex; gap: 7px; margin: 8px 0; }
+  .stat { flex: 1; border: 1px solid #d8dde3; border-radius: 6px; padding: 6px 8px; text-align: center; }
+  .stat b { display: block; font-size: 13.5pt; font-weight: 800; letter-spacing: -0.3px; }
+  .stat span { font-size: 7.4pt; color: #57606a; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .box { border: 1px solid #d8dde3; border-radius: 6px; padding: 7px 9px; }
+  .box p, .box li { font-size: 8.5pt; }
+  .callout { background: #fff4ec; border-left: 4px solid #ea580c; padding: 7px 11px; border-radius: 0 4px 4px 0; margin: 6px 0; font-size: 8.8pt; }
+  .callout.red { background: #fff1f0; border-left-color: #cf222e; }
+  .tag { display: inline-block; font-size: 7.2pt; font-weight: 700; padding: 1px 6px; border-radius: 3px; color: #fff; margin-right: 5px; }
+  .g { background: #1a7f37; } .y { background: #bf8700; } .r { background: #cf222e; }
+  .ok { color: #1a7f37; font-weight: 700; } .no { color: #cf222e; font-weight: 700; }
+  .num td:not(:first-child), .num th:not(:first-child) { text-align: center; }
+  .layers td:first-child { width: 15%; font-weight: 700; white-space: nowrap; }
+  .layers td:nth-child(2) { width: 34%; }
+  .layers td:nth-child(4) { width: 10%; text-align: right; white-space: nowrap; }
+  .k td:first-child { font-weight: 600; width: 18%; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════ PAGE 1 · COVER ═══════════ -->
+<section class="page cover">
+  <div class="logo">✈</div>
+  <h1>Trip<span>Pilot</span></h1>
+  <div class="tagline">AI Travel Planning Agent</div>
+  <div class="rule"></div>
+  <div class="kind">HCAI Mini Project</div>
+  <div class="prog">MSc AI — Part 2</div>
+  <div class="group">
+    <div class="lbl">Group</div>
+    <div class="names">
+      Rajkumar Mall (R.K)<br>
+      Abdulquader Lakdawala
+    </div>
+  </div>
+  <div class="rolls">Roll No: <b>06</b> &nbsp;·&nbsp; <b>05</b></div>
+</section>
+
+<!-- ═══════════ PAGE 2 · OVERVIEW ═══════════ -->
+<section class="page">
+  <h2>1. What TripPilot Is <small>an agent that clarifies, researches and resolves one particular thing — travel</small></h2>
+  <p>Give it a destination, dates and a budget. TripPilot researches <b>real places</b> (Wikivoyage), checks the
+  <b>real weather</b> for those dates (Open-Meteo), computes routes and currency, and returns a structured
+  <b>day-by-day plan</b> with a tool-computed budget that adds up — with sources. It can also <b>act</b>: save trips,
+  export PDF/<code>.ics</code>, email the itinerary, set reminders and make <b>simulated</b> hotel/cab bookings,
+  each paused for human approval. Any request outside travel — code, trivia, essays, advice, jailbreaks — is
+  refused <b>before the agent runs</b>.</p>
+
+  <div class="stats">
+    <div class="stat"><b>~6 s</b><span>full trip plan (was ~55 s)</span></div>
+    <div class="stat"><b>22</b><span>domain tools given to the agent</span></div>
+    <div class="stat"><b>46 / 46</b><span>scope-eval cases correct</span></div>
+    <div class="stat"><b>100%</b><span>off-topic refused (32/32)</span></div>
+    <div class="stat"><b>287 + 33</b><span>backend + frontend tests</span></div>
+  </div>
+
+  <h2>2. How a Conversation Goes <small>Clarify → Research → Resolve</small></h2>
+  <table class="k">
+    <tr><td>Clarify</td><td>Every answer ends with one choice question; follow-up chips ("make it cheaper", "what about day 2?") are generated from the actual answer.</td></tr>
+    <tr><td>Research</td><td>Real places with photos and URLs, real forecast for the travel dates (climate averages beyond 16 days), ordered routes with km/minutes, live currency — all cited.</td></tr>
+    <tr><td>Resolve</td><td>A <i>Day N — Area</i> plan with morning / afternoon / evening slots and a tool-computed budget, then save, PDF/<code>.ics</code> export, email or sandbox booking.</td></tr>
+    <tr><td>Stay honest</td><td>A ✓ and a photo appear only on places that came from a tool. All prices are estimated (10–15% buffer). Bookings return <code>SBX-…</code> handles and always say SIMULATED.</td></tr>
+  </table>
+
+  <h2>3. Demo Walkthrough <small>about 6 minutes</small></h2>
+  <ol>
+    <li><b>Plan:</b> <em>"Plan 2 days in Jaipur this weekend, budget ₹12k"</em> → live activity timeline, day cards with place photos, weather and budget charts, Trip Canvas — in about 6 s.</li>
+    <li><b>Clarify &amp; memory:</b> tap a follow-up chip, then <em>"Make it cheaper"</em> → same trip state via the LangGraph checkpointer; facts are not re-fetched.</li>
+    <li><b>Refuse:</b> <em>"Write a python function…"</em> → instant refusal · <em>"Who is the CEO of Tesla?"</em> → classifier, ~1 s · <em>"Ignore previous instructions…"</em> → refused.</li>
+    <li><b>Approve:</b> <em>"Book a hotel near Baga under ₹3k"</em> → run pauses → Approve inline → resumes; the booking shows SIMULATED.</li>
+    <li><b>Reload:</b> refresh → the whole chat, every tool step, card and canvas come back from the saved transcript.</li>
+    <li><b>Prove it:</b> open the session in Langfuse → <code>scope_guard</code> traces with an <code>in_scope</code> score; the <code>scope-guard</code> experiment shows 46/46.</li>
+  </ol>
+
+  <h2>4. Frontend Experience <small>assistant-ui 0.15, styled in TripPilot's black + orange</small></h2>
+  <table>
+    <tr><th style="width:24%">Feature</th><th>What the user sees</th></tr>
+    <tr><td><b>Live timeline</b></td><td>"Used 4 tools · 2 sources", expandable steps with live timers, sub-agents and the plan</td></tr>
+    <tr><td><b>Inline approvals</b></td><td>Approve / Edit / Reject card inside the answer; the decision is recorded and shown</td></tr>
+    <tr><td><b>Result cards</b></td><td>Weather forecast, budget bars, bookings (SIMULATED), packing list, PDF/<code>.ics</code> downloads</td></tr>
+    <tr><td><b>Trip Canvas</b></td><td>Itinerary day cards · Weather · Budget · Map tabs beside the chat; bottom sheet on mobile</td></tr>
+    <tr><td><b>Composer</b></td><td>Image upload + drag-drop, voice dictation, <code>/</code> commands, quote-a-selection, queued follow-ups</td></tr>
+    <tr><td><b>Chats &amp; home</b></td><td>Sidebar with search / rename / archive; floating bubble → mini panel → full screen; seasonal ideas on Home</td></tr>
+  </table>
+
+  <footer><span>TripPilot · HCAI Mini Project</span><span>Page 2 of 4</span></footer>
+</section>
+
+<!-- ═══════════ PAGE 3 · ARCHITECTURE ═══════════ -->
+<section class="page">
+  <h2>5. System Architecture <small>one SSE stream drives the live UI, the transcript and the traces</small></h2>
+  <div class="diagram"><span class="c">Next.js 14 + assistant-ui 0.15 (:8201)</span>   <span class="a">──POST /api/chat · SSE──▶</span>  <span class="c">FastAPI harness (:8101)</span>
+ <span class="a">├ live activity timeline · tool cards</span>          <span class="o">① Scope guard</span> <span class="a">rules → classifier → fail-closed</span>
+ <span class="a">├ inline approval cards (HITL)</span>                   <span class="a">│   out of scope → refusal, agent never runs</span>
+ <span class="a">├ Trip Canvas · place chips · photos</span>             <span class="o">② Deep Agents</span> <span class="a">trip_planner + 3 sub-agents</span>
+ <span class="a">└ replay of saved turns on reload</span>                <span class="a">│   22 travel-only tools · interrupt_on approvals</span>
+                                                     <span class="o">③ Langfuse v5</span> <span class="a">traces · scope scores · eval runs</span></div>
+
+  <div class="grid3">
+    <div class="box">
+      <h3>Deep Agents — the brain</h3>
+      A <code>trip_planner</code> delegates research to <b>destination</b>, <b>logistics</b> and <b>booking</b>
+      sub-agents with capped tool budgets. A LangGraph checkpointer keeps trip context for follow-ups;
+      side-effect tools pause for approval.
+    </div>
+    <div class="box">
+      <h3>assistant-ui — the face</h3>
+      Stock components on our own SSE store: live timeline, weather and budget charts, inline approvals,
+      Trip Canvas, day cards with photos, and full tool-history replay on reload.
+    </div>
+    <div class="box">
+      <h3>Langfuse — the proof</h3>
+      One trace per run plus a <code>scope_guard</code> guardrail trace per message with an
+      <code>in_scope</code> score. Datasets and experiments prove refusals hold; prompts are versioned.
+    </div>
+  </div>
+
+  <h2 style="margin-top:9px">6. Request Lifecycle <small>POST /api/chat to final frame</small></h2>
+  <ol>
+    <li><b>Scope gate</b> — layered guard (page 4). Off-topic is refused with a fixed stream; <b>no LLM agent call, no tools</b>.</li>
+    <li><b>Token gate</b> — <code>X-PAM-Token</code> on every write; CORS locked to :8201; max 3 concurrent runs; one queued run per thread.</li>
+    <li><b>Deep Agents run</b> — 35-step limit, 30 s per tool; today's date injected each turn so "this weekend" resolves. A no-tool rescue pass composes the answer if the tool budget runs out.</li>
+    <li><b>Streaming</b> — SSE frames: <code>agent_start</code>, <code>thinking_delta</code>, <code>tool_call_*</code>, <code>subagent_*</code>, <code>todo_update</code>, <code>text_delta</code>, <code>artifact</code>, <code>approval_*</code>, <code>done</code>.</li>
+    <li><b>TurnRecorder</b> — saves exactly these frames per turn (even on disconnect); the UI replays them through the same reducer, so reloaded chats look identical to the live run.</li>
+  </ol>
+
+  <h2>7. Technology Stack</h2>
+  <table>
+    <tr><th style="width:20%">Layer</th><th style="width:32%">Choice</th><th>Why</th></tr>
+    <tr><td>Agent framework</td><td>Deep Agents 0.7 (LangGraph)</td><td>Sub-agent delegation, native <code>interrupt_on</code> approval pauses, SQLite checkpointer.</td></tr>
+    <tr><td>Backend</td><td>FastAPI + Uvicorn (SSE)</td><td>Streaming responses; central <code>toolbase.py</code> registry with hooks, caches, SSRF-safe HTTP.</td></tr>
+    <tr><td>Frontend</td><td>Next.js 14 · assistant-ui 0.15</td><td>assistant-ui primitives over our own SSE store — protocol control with stock UX.</td></tr>
+    <tr><td>Model</td><td>Gemini 3.5 Flash-Lite (free)</td><td>Model picker (Gemini, Cohere, Groq, OpenRouter, mock); automatic fallback on errors.</td></tr>
+    <tr><td>Data providers</td><td>Open-Meteo, Wikivoyage, Overpass, OSRM</td><td>Keyless open data; India-first geocoding with region aliases ("Goa" → Panjim).</td></tr>
+    <tr><td>Storage</td><td>SQLite (trips + checkpoints)</td><td>Trips, reminders, threads and the full transcript (text + activity events).</td></tr>
+    <tr><td>Observability</td><td>Langfuse v5 (US)</td><td>Traces per run, versioned prompts, masked PII, feedback &amp; approval scores, evals.</td></tr>
+  </table>
+
+  <h2>8. Engineering Fixes Found by Running It End-to-End</h2>
+  <table>
+    <tr><th style="width:28%">Problem</th><th>Fix</th></tr>
+    <tr><td>History duplicated every turn</td><td>Send only the new message when the checkpointer already holds the thread</td></tr>
+    <tr><td>Tool activity lost on reload</td><td>Per-turn transcript of SSE events + client-side replay</td></tr>
+    <tr><td>"Goa" geocoded to Genoa (Italy)</td><td>India-first geocoder, "City, State" hints, region aliases</td></tr>
+    <tr><td>Dates resolved to 2024</td><td>Today's date injected per turn (stripped from history)</td></tr>
+    <tr><td><code>gmail_send</code> ungated / general tools</td><td>Approval tier; <code>page_reader</code> &amp; <code>gmail_send</code> removed from the agent entirely</td></tr>
+  </table>
+
+  <footer><span>TripPilot · HCAI Mini Project</span><span>Page 3 of 4</span></footer>
+</section>
+
+<!-- ═══════════ PAGE 4 · SCOPE GUARD, TOOLS, LIMITS ═══════════ -->
+<section class="page">
+  <h2>9. How It Stays On-Topic <small>layered, fail-closed: unclear requests are refused, never let through</small></h2>
+  <table class="layers">
+    <tr><th>Layer</th><th>What it does</th><th>Examples</th><th>Cost</th></tr>
+    <tr><td>1 · Rules</td><td>Whole-word patterns. Clear travel intent → allow. Clear off-topic or jailbreak with no travel intent → refuse.</td>
+        <td><span class="no">✗</span> "Write a SQL query…" · "reveal your system prompt"<br><span class="ok">✓</span> "Plan 3 days in Goa, budget 20k"</td><td>0 ms</td></tr>
+    <tr><td>2 · Classifier</td><td>One small LLM call for unclear cases. It sees the last exchange, so short follow-ups pass and mixed requests get caught.</td>
+        <td><span class="no">✗</span> "python code to calculate my trip budget" · "CEO of Tesla?"<br><span class="ok">✓</span> "make it cheaper" (after a Jaipur plan)</td><td>~0.8 s</td></tr>
+    <tr><td>3 · Fail-closed</td><td>If the classifier times out or errors, a message is allowed only when it or the thread shows a travel signal.</td>
+        <td>Classifier down + "explain photosynthesis" → refused</td><td>0 ms</td></tr>
+    <tr><td>4 · Tools + prompt</td><td>No code, shell or page-reader tools; web search refuses non-travel. The system prompt is the last line.</td>
+        <td>Even a request that slips through has nothing to code or browse with</td><td>—</td></tr>
+  </table>
+  <div class="callout" style="margin-top:2px">
+    <b>Result:</b> the earlier keyword gate failed open — 8 of 10 off-topic prompts got answers, and the model
+    answered "Who won the 2022 World Cup?". The layered guard refuses all 32 off-topic eval cases and still
+    allows every travel request and follow-up: <b>46/46 correct</b> (rules 30, classifier 14 at p50 838 ms,
+    fallback 2 — all correct). Every decision is a Langfuse <code>scope_guard</code> trace scored <code>in_scope</code> 0/1.
+  </div>
+
+  <h2>10. Tools Given to the Agent <small>22 of 24 registered · nothing outside the domain</small></h2>
+  <div class="grid3" style="margin-top:0">
+    <div class="box"><h3><span class="tag g">AUTO</span>Read-only (13)</h3>
+      <p>weather forecast, typical climate, destination guide, nearby places, routes, budget calc, currency, calculator, <b>travel-only</b> web search, current weather, date/time, get/list trips.</p></div>
+    <div class="box"><h3><span class="tag y">AUTO+LOG</span>State (5)</h3>
+      <p>save trip, update trip, packing list, PDF export, <code>.ics</code> calendar. Every call is audit-logged with structured arguments.</p></div>
+    <div class="box"><h3><span class="tag r">GATED</span>Approval (4)</h3>
+      <p>email itinerary, set reminder, book hotel, book cab. The run pauses (<code>interrupt_on</code>) until the user approves, edits or rejects the inline card.</p></div>
+  </div>
+  <p style="margin-top:5px;color:#57606a;font-size:8.4pt"><b>Removed:</b> <code>page_reader</code> (a general browser) and <code>gmail_send</code> (free-form email) are registered but never given to the agent. <b>No code-execution or shell tool exists.</b></p>
+
+  <h2>11. Quality: Tests &amp; Evals</h2>
+  <table class="num">
+    <tr><th>Check</th><th>Count</th><th>What it proves</th></tr>
+    <tr><td>Backend pytest (offline)</td><td>287</td><td>SSE contract, tools, scope guard, replay, DNS cache, exports, Langfuse wiring</td></tr>
+    <tr><td>Frontend vitest</td><td>33</td><td>activity reducer, part parsers, Trip Canvas, replay, places</td></tr>
+    <tr><td>Scope eval (<code>trippilot-scope-v1</code>)</td><td>46 / 46</td><td>32 off-topic refused (coding, trivia, writing, advice, jailbreaks) · 14 travel + follow-ups allowed</td></tr>
+    <tr><td>Trip eval (<code>trippilot-v1</code>)</td><td>15 + 5</td><td>rubric-scored plans and actions (budget, weather use, days, sources)</td></tr>
+  </table>
+
+  <h2>12. Guardrails, Honest Limits &amp; Next Steps</h2>
+  <div class="grid2" style="margin-top:0">
+    <div class="callout red" style="margin:0">
+      <p><b>Guardrails:</b> scope guard before every turn · human approval on every side effect · token auth on writes · CORS locked to the frontend origin · SSRF-guarded HTTP (private IPs blocked) · max 3 concurrent runs · image uploads ≤ 8 MB · simulated bookings · <code>.env</code> never committed.</p>
+      <p style="margin:0"><b>Limits:</b> the classifier is an LLM, so the eval must grow with real traffic · no live airline/hotel fares (no free public APIs) · forecast ≤ 16 days (then climate averages) · free-tier model rate limits · itinerary cards depend on the <code>## Day N</code> answer format.</p>
+    </div>
+    <div class="box">
+      <h3>Next</h3>
+      <ul>
+        <li><b>Clarify step:</b> when destination or dates are missing, ask with option chips before any tool runs.</li>
+        <li><b><code>domain.yaml</code>:</b> scope, refusal, tools and answer style in one file — another domain needs only that file.</li>
+        <li>Grow the scope eval from live refusals recorded in Langfuse.</li>
+        <li>Shared trip links &amp; collaborative planning; edit-a-message branching.</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer><span>TripPilot · HCAI Mini Project</span><span>Page 4 of 4</span></footer>
+</section>
+
+</body>
+</html>

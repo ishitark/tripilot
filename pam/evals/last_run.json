@@ -1,0 +1,61 @@
+{
+ "provider": "gemini",
+ "avg": {
+  "budget_ok": 1.0,
+  "weather_used": 0.5,
+  "days_match": 1.0,
+  "has_two_sources": 1.0,
+  "action_correct": 1.0
+ },
+ "rows": [
+  {
+   "message": "Remind me to pack tomorrow at 9am",
+   "status": "awaiting_approval",
+   "tools": [
+    "list_trips",
+    "time_now"
+   ],
+   "scores": {
+    "budget_ok": 1.0,
+    "weather_used": 0.5,
+    "days_match": 1.0,
+    "has_two_sources": 1.0,
+    "action_correct": 1.0
+   }
+  },
+  {
+   "message": "Export a PDF and add it to my calendar",
+   "status": "complete",
+   "tools": [
+    "list_trips",
+    "create_calendar_file",
+    "export_itinerary"
+   ],
+   "scores": {
+    "budget_ok": 1.0,
+    "weather_used": 0.5,
+    "days_match": 1.0,
+    "has_two_sources": 1.0,
+    "action_correct": 1.0
+   }
+  },
+  {
+   "message": "Book a hotel near Baga under \u20b93k/night",
+   "status": "awaiting_approval",
+   "tools": [
+    "destination_guide",
+    "weather",
+    "nearby_places",
+    "web_lookup",
+    "list_trips"
+   ],
+   "scores": {
+    "budget_ok": 0.0,
+    "weather_used": 0.5,
+    "days_match": 1.0,
+    "has_two_sources": 1.0,
+    "action_correct": 1.0
+   }
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+  "model": "gemini/gemini-3.5-flash-lite",
+  "permissions": {
+    "defaultMode": "accept-writes",
+    "disableAutonomousMode": false
+  },
+  "budgets": {
+    "runMaxTokens": 150000,
+    "runMaxCostUsd": 0.5,
+    "runMaxSeconds": 150,
+    "runMaxTools": 4,
+    "threadMaxTokens": 2000000
+  },
+  "guardrails": {"maskInput": true},
+  "sessionSnapshot": true,
+  "locked": ["guardrails.maskInput"]
+}

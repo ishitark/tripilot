@@ -1,0 +1,12 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "email_itinerary",
+        "hooks": [
+          { "type": "function", "function": "block_disposable_email", "timeout": 2, "failMode": "open" }
+        ]
+      }
+    ]
+  }
+}

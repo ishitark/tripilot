@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TripPilot Feature Inventory</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  @page { size: A4; margin: 13mm 14mm 13mm 14mm; }
+  :root { --ink:#1f2328; --muted:#57606a; --line:#d8dde3; --brand:#ea580c; --brand-soft:#fff4ec; --blue:#0b5cd5; --soft:#f6f8fa; }
+  * { box-sizing: border-box; }
+  body { font-family: Inter, system-ui, sans-serif; color: var(--ink); font-size: 9.3pt; line-height: 1.42; margin: 0; background:#fff; }
+  code, .mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 8.3pt; }
+  .page { position: relative; height: 271mm; overflow: hidden; }
+  .page + .page { break-before: page; }
+  footer { position: absolute; bottom: 0; left: 0; right: 0; display: flex; justify-content: space-between; color: var(--muted); font-size: 7.8pt; border-top: 1px solid var(--line); padding-top: 4px; }
+  header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .logo { width: 34px; height: 34px; border-radius: 9px; background: linear-gradient(135deg,#171717,#404040); color: #fb923c; display: flex; align-items: center; justify-content: center; font-size: 17px; }
+  h1 { font-size: 22pt; font-weight: 800; margin: 0; letter-spacing: -0.6px; }
+  h1 span { color: var(--brand); }
+  .sub { color: var(--muted); font-size: 9pt; margin-top: 1px; }
+  .meta { text-align: right; font-size: 8.2pt; line-height: 1.55; }
+  .meta b { font-weight: 600; }
+  .pill { display: inline-block; background: var(--brand-soft); color: var(--brand); border: 1px solid #fed7aa; border-radius: 99px; padding: 0 7px; font-size: 7.6pt; font-weight: 700; }
+  .callout { background: var(--brand-soft); border-left: 4px solid var(--brand); padding: 8px 12px; margin: 8px 0 10px; border-radius: 0 4px 4px 0; }
+  .callout.red { background: #fff1f0; border-left-color: #cf222e; }
+  .callout.blue { background: #eef4fe; border-left-color: var(--blue); }
+  h2 { font-size: 10.8pt; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; margin: 12px 0 7px; padding-bottom: 3px; border-bottom: 2px solid var(--ink); display: flex; justify-content: space-between; align-items: baseline; }
+  h2 small { font-size: 7.8pt; color: var(--muted); letter-spacing: 0; text-transform: none; font-weight: 500; }
+  .diagram { background: #0d1117; color: #7ee787; border-radius: 5px; padding: 9px 12px; font-family: "JetBrains Mono", monospace; font-size: 7.9pt; line-height: 1.65; white-space: pre; }
+  .diagram .c { color: #79c0ff; } .diagram .a { color: #8b949e; } .diagram .o { color: #fdba74; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .box { border: 1px solid var(--line); border-radius: 5px; padding: 7px 10px; }
+  .box h3 { font-size: 9.1pt; margin: 0 0 3px; color: var(--brand); font-weight: 700; }
+  .box p, .box li { font-size: 8.6pt; }
+  table { width: 100%; border-collapse: collapse; font-size: 8.6pt; }
+  th { text-align: left; background: var(--soft); font-size: 7.6pt; text-transform: uppercase; letter-spacing: .4px; color: var(--muted); padding: 4px 7px; border-bottom: 1px solid var(--line); }
+  td { padding: 3.5px 7px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.k td:first-child, table.k td:nth-child(3) { font-weight: 600; width: 11%; color: var(--brand); }
+  table.k td:nth-child(2) { width: 39%; }
+  .tag { display: inline-block; font-size: 7.4pt; font-weight: 700; padding: 1px 6px; border-radius: 3px; color: #fff; margin-right: 6px; }
+  .g { background: #1a7f37; } .y { background: #bf8700; } .r { background: #cf222e; }
+  .tier h3 { color: var(--ink); }
+  .tools { color: var(--muted); font-size: 8.1pt; margin-top: 3px; }
+  ol, ul { margin: 0; padding-left: 16px; } ol li, ul li { margin-bottom: 3.5px; }
+  em { color: #6e40c9; font-style: italic; }
+  p { margin: 0 0 5px; }
+  .stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 8px 0 2px; }
+  .stat { border: 1px solid var(--line); border-radius: 5px; padding: 6px 8px; }
+  .stat b { display: block; font-size: 14pt; font-weight: 800; color: var(--ink); letter-spacing: -0.3px; }
+  .stat span { font-size: 7.6pt; color: var(--muted); }
+  .fix td { padding: 3px 7px; }
+  .fix td:first-child { width: 26%; font-weight: 600; }
+  .fix td:nth-child(2) { width: 37%; color: #57606a; }
+  .layers td:first-child { width: 15%; font-weight: 700; white-space: nowrap; }
+  .layers td:nth-child(2) { width: 33%; }
+  .layers td:nth-child(4) { width: 11%; text-align: right; white-space: nowrap; }
+  .ok { color: #1a7f37; font-weight: 700; } .no { color: #cf222e; font-weight: 700; }
+  .chat { border: 1px solid var(--line); border-radius: 6px; padding: 6px 9px; font-size: 8.4pt; background: #fff; }
+  .chat .u { color: var(--muted); } .chat .b { margin-top: 2px; }
+  .chat .lbl { font-size: 7.2pt; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; }
+  .num td:not(:first-child), .num th:not(:first-child) { text-align: center; }
+  .quote { font-size: 10.2pt; font-weight: 600; line-height: 1.35; margin: 2px 0 4px; }
+  .page { height: auto; overflow: visible; }
+  .page + .page { break-before: auto; }
+  .sec { break-inside: avoid; }
+  h2 { margin-top: 8px; margin-bottom: 5px; }
+  body { font-size: 8.9pt; line-height: 1.34; }
+  td { padding: 2.5px 7px; } .box p, .box li, table { font-size: 8.3pt; }
+  .stats { margin: 6px 0 0; } .callout { margin: 6px 0 6px; padding: 6px 12px; }
+  ul.tight li { margin-bottom: 2px; }
+  .kv { display: grid; grid-template-columns: 120px 1fr; gap: 3px 10px; font-size: 8.8pt; }
+  .kv b { color: var(--brand); }
+  .lim { color: #6e7781; font-size: 8.3pt; }
+</style>
+</head>
+<body>
+<section class="page">
+  <header>
+    <div class="brand"><div class="logo">✈</div>
+      <div><h1>Trip<span>Pilot</span></h1><div class="sub">Complete Feature Inventory · October 2026</div></div></div>
+    <div class="meta"><b>Stack:</b> Deep Agents 0.7 · assistant-ui 0.15 · Langfuse v5<br>FastAPI (SSE) · Next.js 14 · SQLite · Gemini Flash-Lite<br><b>Repo:</b> rk-sdk-agent-ui · <code>feat/assistant-ui-upgrade</code></div>
+  </header>
+
+  <div class="callout"><p class="quote">A domain-locked AI agent harness: it clarifies and resolves one domain only.</p>
+  Travel planning is the reference domain. It refuses to act as ChatGPT or a coding assistant.
+  <b>Deep Agents</b> is the brain, <b>assistant-ui</b> is the interface and <b>Langfuse</b> provides observability and proof.</div>
+
+  <div class="stats">
+    <div class="stat"><b>1 + 3</b><span>main agent + sub-agents</span></div>
+    <div class="stat"><b>22</b><span>travel-only tools</span></div>
+    <div class="stat"><b>46 / 46</b><span>scope-eval cases correct</span></div>
+    <div class="stat"><b>~6 s</b><span>full trip plan (was ~55 s)</span></div>
+    <div class="stat"><b>287 + 33</b><span>backend + frontend tests</span></div>
+  </div>
+
+  <div class="sec"><h2>1. Agents <small>built in agent/factory.py</small></h2>
+  <table>
+    <tr><th style="width:22%">Agent</th><th>What it does</th><th style="width:26%">Tools · limit</th></tr>
+    <tr><td><b>trip_planner</b> (main)</td><td>Collects destination, dates, budget and people (asks one question or states defaults). Gets the real weather for the dates, hands work to sub-agents, writes the day-by-day plan, saves and exports trips, refuses off-topic requests. Has a todo/plan list, per-chat memory (checkpointer) and approval pauses.</td><td>All 22 tools</td></tr>
+    <tr><td><b>destination_researcher</b></td><td>Destination overview, the 2 best areas to stay, top places per theme with links. Facts only from tools.</td><td>guide, places · max 3 calls</td></tr>
+    <tr><td><b>logistics_planner</b></td><td>Weather for each day, route order with km and minutes, cost table. Every number comes from a tool.</td><td>weather, climate, routes, currency, budget · max 4 calls</td></tr>
+    <tr><td><b>booking_agent</b></td><td>Sandbox hotel and cab bookings, only when asked. Returns an <code>SBX-…</code> ID marked SIMULATED.</td><td>book hotel, book cab · approval</td></tr>
+    <tr><td><i>Helper LLM calls</i></td><td>Scope classifier (~0.8 s) · answer composer (used if the tool limit is hit) · follow-up chip generator.</td><td>No tools</td></tr>
+  </table></div>
+
+  <div class="sec"><h2>2. Tools <small>22 given to the agent, by safety level</small></h2>
+  <div class="grid3" style="margin-top:0">
+    <div class="box tier"><h3><span class="tag g">AUTO</span>Read-only (13)</h3><div class="tools">weather forecast, current weather, typical climate, destination guide, nearby places, route distance, budget calculator, currency, calculator, web search (travel-only), date/time, get trip, list trips.</div></div>
+    <div class="box tier"><h3><span class="tag y">AUTO+LOG</span>State (5)</h3><div class="tools">save trip, update trip, packing list, PDF export, calendar (<code>.ics</code>). Each call is audit-logged.</div></div>
+    <div class="box tier"><h3><span class="tag r">GATED</span>Approval (4)</h3><div class="tools">email itinerary, set reminder, book hotel, book cab. The run pauses until the user approves, edits or rejects.</div></div>
+  </div>
+  <p style="margin-top:5px;color:var(--muted);font-size:8.4pt"><b>Kept out of the agent:</b> <code>page_reader</code> (a general browser) and <code>gmail_send</code>. <b>No code-execution or shell tools.</b></p></div>
+
+  <div class="sec"><h2>3. Guardrails</h2>
+  <table class="k">
+    <tr><td>Scope guard</td><td colspan="2">Rules → LLM classifier → fail-closed fallback, before the agent runs. Refuses coding, trivia, essays, advice and jailbreaks. 46/46 on the eval.</td></tr>
+    <tr><td>Human-in-the-loop</td><td colspan="2">Approve / Edit / Reject on every action with side effects (<code>interrupt_on</code>).</td></tr>
+    <tr><td>Run limits</td><td colspan="2">Max 4 tools per run · 30 s per tool · step limit 35 · at most 3 runs at once · one run per chat (follow-ups queue).</td></tr>
+    <tr><td>Bookings</td><td colspan="2">Always simulated: IDs start with <code>SBX-</code>; no payment is ever made.</td></tr>
+    <tr><td>Security</td><td colspan="2">Blocks requests to internal network addresses (SSRF guard) · write-token auth · CORS locked to the frontend · image uploads ≤ 8 MB.</td></tr>
+    <tr><td>Privacy</td><td colspan="2">Emails, keys and tokens masked in Langfuse traces · <code>.env</code> never committed.</td></tr>
+    <tr><td>Hooks</td><td colspan="2">Pre/post hooks on every tool call: console logging, latency, <code>hooks.log</code> audit trail.</td></tr>
+  </table></div>
+
+  <div class="sec"><h2>4. Observability · Langfuse v5</h2>
+  <ul class="tight">
+    <li><b>Run traces:</b> one per run, with latency, tokens, model and prompt version.</li>
+    <li><b>Scope traces:</b> a <code>scope_guard</code> trace per message, scored <code>in_scope</code> 1/0 and tagged by decision and layer.</li>
+    <li><b>Scores:</b> 👍/👎 feedback and approval decisions.</li>
+    <li><b>Prompts:</b> versioned in Langfuse (<code>push_prompts.py</code>), with the code as fallback.</li>
+    <li><b>Masking:</b> PII is masked in traced input and output.</li>
+  </ul></div>
+
+  <div class="sec"><h2>5. Evaluation &amp; Tests</h2>
+  <table>
+    <tr><th style="width:26%">Suite</th><th>What it checks</th><th style="width:16%">Result</th></tr>
+    <tr><td><b>trippilot-scope-v1</b></td><td>46 cases: coding, trivia, jailbreak, writing, advice and mixed requests must be refused; travel requests and follow-ups must be allowed.</td><td class="ok">46/46</td></tr>
+    <tr><td><b>trippilot-v1</b></td><td>15 trips + 5 action requests, scored on budget, weather use, days, sources and the right action.</td><td>Langfuse experiment</td></tr>
+    <tr><td><b>Backend · pytest</b></td><td>Tools, streaming events, approvals, scope guard, scorers, Langfuse, agent setup, places, DNS cache.</td><td class="ok">287 + 5 live</td></tr>
+    <tr><td><b>Frontend · vitest</b></td><td>Activity reducer, message parts, Trip Canvas parser, history replay, place chips.</td><td class="ok">33 passed</td></tr>
+  </table>
+  <p class="lim" style="margin-top:4px">Scripts: <code>seed_dataset.py</code> · <code>run_experiment.py</code> · <code>run_scope_eval.py</code> · <code>push_prompts.py</code></p></div>
+
+  <div class="sec"><h2>6. User Experience <small>assistant-ui components in TripPilot black + orange</small></h2>
+  <table>
+    <tr><th style="width:24%">Feature</th><th>What the user sees</th></tr>
+    <tr><td><b>Live activity timeline</b></td><td>"Used 4 tools · 2 sources", expandable steps with timers, sub-agents and the plan.</td></tr>
+    <tr><td><b>Mindtrip-style answers</b></td><td>Day cards with emoji headers, morning/afternoon/evening sections, place chips with hover photos, a photo carousel, a ✓ only on tool-verified places.</td></tr>
+    <tr><td><b>Data cards</b></td><td>Weather temperature and rain charts, budget meter and split, bookings, packing list.</td></tr>
+    <tr><td><b>Inline approvals</b></td><td>Approve / Edit / Reject cards inside the answer; the decision is recorded and shown.</td></tr>
+    <tr><td><b>Trip Canvas</b></td><td>Side panel with Itinerary, Weather, Budget and Map tabs, plus Save and Export PDF; a bottom sheet on mobile.</td></tr>
+    <tr><td><b>Follow-up chips</b></td><td>Suggested replies based on the actual answer.</td></tr>
+    <tr><td><b>Composer</b></td><td>Image upload and drag-drop, voice dictation, <code>/</code> commands, quote a selection, queued follow-ups.</td></tr>
+    <tr><td><b>Chats</b></td><td>Sidebar with search, rename and archive; full history replay after reload, including every tool step; bubble → mini panel → full screen, with minimize.</td></tr>
+    <tr><td><b>Home screen</b></td><td>Seasonal trip ideas and recent trips.</td></tr>
+    <tr><td><b>Answer actions</b></td><td>Copy, read aloud, export markdown, retry, 👍/👎, view the trace in Langfuse · error box with Retry · dark mode.</td></tr>
+  </table></div>
+
+  <div class="sec"><h2>7. Platform</h2>
+  <div class="kv">
+    <b>Data sources</b><span>Wikivoyage (places), Open-Meteo (weather and climate), OSRM (routes), Wikimedia Commons (photos), Wikipedia, Overpass/OpenStreetMap (fallback). All free and keyless. The geocoder prefers Indian places (Goa → Panjim, not Genoa).</span>
+    <b>Models</b><span>Gemini Flash-Lite by default. Switch at runtime between Gemini, Cohere, Groq, OpenRouter and a mock model, with automatic fallback if a provider fails.</span>
+    <b>Backend API</b><span><code>/api/chat</code> (SSE) · <code>/api/chat/resume</code> · <code>/api/threads</code> (list, history, rename, delete) · <code>/api/trips</code> · <code>/api/upload</code> · <code>/api/exports</code> · <code>/api/traces</code> · <code>/api/evals</code> · <code>/api/tools</code> · <code>/api/providers</code> · <code>/api/health</code></span>
+    <b>Storage</b><span>SQLite: trips and versions, reminders, chats, per-turn transcript, LangGraph checkpointer (agent memory).</span>
+    <b>Performance</b><span>Full trip plan in <b>~6 s</b> (was ~55 s) thanks to a DNS cache, Wikivoyage before Overpass, and caching. Refusals take 0–1 s with no agent run.</span>
+  </div></div>
+
+  <div class="sec"><h2>8. Honest Limits &amp; Roadmap</h2>
+  <div class="grid2" style="margin-top:0">
+    <div class="callout red" style="margin:0"><b>Limits</b><ul class="tight">
+      <li>The classifier is an LLM, so the eval set must keep growing with real traffic.</li>
+      <li>No live flight or hotel prices (no free APIs).</li>
+      <li>Forecast covers 16 days at most; after that, climate averages.</li>
+      <li>Free-tier model rate limits (a fallback model is used).</li></ul></div>
+    <div class="box"><h3>Roadmap</h3><ul class="tight">
+      <li><b>Clarify step:</b> option chips when the destination or dates are missing.</li>
+      <li><b><code>domain.yaml</code>:</b> one file switches the harness to another domain.</li>
+      <li>Real travel skills (Deep Agents skills support).</li>
+      <li>An output check on answers and filtering of text from tools.</li>
+      <li>An end-to-end browser test.</li></ul></div>
+  </div></div>
+
+</section>
+</body></html>

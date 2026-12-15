@@ -1,0 +1,7 @@
+{
+  "triggers": {
+    "trip.booked": {
+      "prompt": "A trip was just booked: $PAYLOAD. Check the weather for $destination on $start_date and make a packing list for the saved trip $trip_id."
+    }
+  }
+}

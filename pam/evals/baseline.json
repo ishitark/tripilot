@@ -1,0 +1,12 @@
+{
+  "avg": {
+    "budget_ok": 1.0,
+    "weather_used": 0.5,
+    "days_match": 1.0,
+    "has_two_sources": 1.0,
+    "action_correct": 1.0
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "at": "from the last recorded experiment (pam/evals/last_run.json)"
+}

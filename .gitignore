@@ -1,0 +1,63 @@
+node_modules/
+.next/
+.env
+*.log
+*.jsonl
+threads.json
+uploads/
+*.db
+*.db-shm
+*.db-wal
+.env.local
+exports/
+hooks.log
+__pycache__/
+.pytest_cache/
+dist/
+build/
+.DS_Store
+permissions.local.json
+pam/backend/memories/
+pam/backend/settings.local.json
+pam/backend/data/snapshots/
+
+# --- Hosting-prep hardening: never publish secrets or local data ---
+# env files (keep templates)
+.env
+.env.*
+**/.env
+**/.env.*
+*.env
+*.env.*
+!.env.example
+!**/.env.example
+# backup copies of anything (replaces fragile pam/backend/*.bak-*)
+*.bak
+*.bak-*
+*.bak.*
+*.orig
+# key inventories / credentials
+pam/LLM_KEYS_INVENTORY.md
+*.pem
+*.key
+# local data and logs
+*.sqlite
+*.sqlite3
+*.db-journal
+traces.jsonl
+runs.log
+**/threads.json
+**/hooks.log
+**/permissions.local.json
+**/memories/
+**/uploads/
+# video working folders / media
+tripilot-video/
+**/tripilot-video/
+*.mp4
+*.mov
+*.wav
+*.mp3
+# virtualenvs
+.venv/
+venv/

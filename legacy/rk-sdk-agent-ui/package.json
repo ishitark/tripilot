@@ -1,0 +1,12 @@
+{
+  "name": "rk-sdk-agent-ui",
+  "version": "1.0.0",
+  "description": "Rebranded OpenCode web UI - RK SDK Agent theme, no opencode mentions",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}
