@@ -7,11 +7,16 @@ act: save trips, export PDF or `.ics`, email the itinerary, set reminders, and
 make sandbox hotel and cab bookings. Bookings are SIMULATED (`SBX-…` ids, no
 money moves). Any action that leaves the machine pauses for your approval.
 
-**Status:** deployment-ready, not yet deployed. Intended hosting is Vercel
-Hobby (frontend) plus Render free (backend). Verified locally only (287 backend
-and 33 frontend tests). No production users. Once hosted, the Render free tier
-sleeps after about 15 minutes idle and takes about a minute to wake (the UI
-shows a "Waking up" banner), and data resets on restart.
+**Live demo:** [tripilot-demo.vercel.app](https://tripilot-demo.vercel.app/). The hosted preview is available now; see [`docs/DEPLOY.md`](docs/DEPLOY.md) for deployment architecture and limitations.
+
+## Live demo and video
+
+[Open the live TripPilot demo](https://tripilot-demo.vercel.app/)
+
+[![TripPilot showcase video preview](media/tripilot-showcase-poster.png)](media/tripilot-showcase.mp4)
+
+[Watch or download the full showcase video](media/tripilot-showcase.mp4).
+
 
 ## Architecture
 
